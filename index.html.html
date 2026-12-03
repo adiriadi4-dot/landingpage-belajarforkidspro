@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Belajar For Kids Pro — Aplikasi Interaktif & Lembar Kerja Anak A4</title>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #2563eb;
+      --primary-dark: #1e3a8a;
+      --accent: #f59e0b;
+      --success: #16a34a;
+      --danger: #dc2626;
+      --text: #0f172a;
+      --muted: #475569;
+      --bg: #f8fafc;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Nunito", sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    header {
+      background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 60%, #7c3aed 100%);
+      color: #ffffff;
+      text-align: center;
+      padding: 50px 20px;
+      clip-path: ellipse(150% 100% at 50% 0%);
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    .badge-top {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      padding: 6px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 800;
+      margin-bottom: 16px;
+      letter-spacing: 0.5px;
+    }
+
+    h1 {
+      font-family: "Fredoka", sans-serif;
+      font-size: clamp(28px, 5vw, 44px);
+      margin-bottom: 14px;
+      line-height: 1.2;
+    }
+
+    header p {
+      font-size: clamp(15px, 2.5vw, 18px);
+      max-width: 680px;
+      margin: 0 auto 24px;
+      opacity: 0.95;
+    }
+
+    .price-box {
+      background: #ffffff;
+      color: var(--text);
+      max-width: 420px;
+      margin: 24px auto 0;
+      border-radius: 24px;
+      padding: 24px;
+      box-shadow: 0 20px 40px rgba(15, 23, 42, 0.15);
+      border: 3px solid #93c5fd;
+      text-align: center;
+    }
+
+    .old-price {
+      font-size: 18px;
+      color: var(--danger);
+      text-decoration: line-through;
+      font-weight: 800;
+    }
+
+    .new-price {
+      font-family: "Fredoka", sans-serif;
+      font-size: 42px;
+      color: var(--success);
+      font-weight: 700;
+      margin: 4px 0 14px;
+    }
+
+    .btn-checkout-group {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .btn-buy {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: #16a34a;
+      color: #ffffff;
+      text-decoration: none;
+      padding: 14px 20px;
+      border-radius: 14px;
+      font-weight: 800;
+      font-size: 16px;
+      box-shadow: 0 6px 20px rgba(22, 163, 74, 0.3);
+      transition: transform 0.15s ease;
+    }
+
+    .btn-buy.winme {
+      background: #7c3aed;
+      box-shadow: 0 6px 20px rgba(124, 58, 237, 0.3);
+    }
+
+    .btn-buy:hover {
+      transform: translateY(-2px);
+    }
+
+    section {
+      padding: 40px 16px;
+    }
+
+    .section-title {
+      font-family: "Fredoka", sans-serif;
+      font-size: 26px;
+      color: var(--primary-dark);
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+    }
+
+    .feature-card {
+      background: #ffffff;
+      border: 2px solid #e2e8f0;
+      border-radius: 20px;
+      padding: 24px;
+      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.04);
+    }
+
+    .feature-icon {
+      font-size: 38px;
+      margin-bottom: 12px;
+    }
+
+    .feature-card h3 {
+      font-family: "Fredoka", sans-serif;
+      font-size: 19px;
+      color: var(--primary-dark);
+      margin-bottom: 8px;
+    }
+
+    .feature-card p {
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .cta-banner {
+      background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
+      color: #ffffff;
+      border-radius: 24px;
+      padding: 40px 24px;
+      text-align: center;
+      margin: 20px 0 40px;
+      box-shadow: 0 14px 30px rgba(37, 99, 235, 0.2);
+    }
+
+    .cta-banner h2 {
+      font-family: "Fredoka", sans-serif;
+      font-size: 28px;
+      margin-bottom: 12px;
+    }
+
+    .cta-banner p {
+      font-size: 15px;
+      max-width: 600px;
+      margin: 0 auto 24px;
+      opacity: 0.95;
+    }
+
+    .buttons-row {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    footer {
+      background: #0f172a;
+      color: #94a3b8;
+      text-align: center;
+      padding: 24px 16px;
+      font-size: 13px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container">
+      <span class="badge-top">⭐ SOLUSI BELAJAR ANAK DARI RUMAH ⭐</span>
+      <h1>Belajar For Kids Pro — Edisi 1.000+ Kata & Multi-Jenjang</h1>
+      <p>Aplikasi interaktif lengkap untuk melatih anak membaca, mengeja, menulis, dan berhitung dengan suara AI alami dan cetak lembar kerja PDF A4 otomatis.</p>
+
+      <div class="price-box">
+        <div style="font-size: 13px; font-weight: 800; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px;">Promo Spesial Hari Ini</div>
+        <div class="old-price">Rp199.000</div>
+        <div class="new-price">Rp28.000</div>
+        <div style="font-size: 12.5px; font-weight: 700; color: var(--success); margin-bottom: 14px;">Hemat 85% • Akses Selamanya + 3 Akun</div>
+
+        <div class="btn-checkout-group">
+          <a href="http://lynk.id/riadi401/gg9eozje965o/checkout" target="_blank" rel="noopener" class="btn-buy">
+            🛒 Checkout Cepat via Lynk.id
+          </a>
+          <a href="https://winme.id/jayaraya1/belajar-for-kids-pro" target="_blank" rel="noopener" class="btn-buy winme">
+            🛍️ Checkout Cepat via Winme
+          </a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section class="container">
+    <h2 class="section-title">✨ Kenapa Belajar For Kids Pro Pilihan Terbaik?</h2>
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon">✍️</div>
+        <h3>Modul Belajar Menulis</h3>
+        <p>Latihan menebalkan huruf, angka, dan kata dengan garis putus-putus presisi, lengkap dengan pilihan warna menarik dan tombol cetak PDF A4.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">📖</div>
+        <h3>Bank 1.000+ Kata Ejaan</h3>
+        <p>Kosakata lengkap berstandar PAUD hingga SD Kelas 6 dengan fitur pemenggal suku kata interaktif yang bisa mengeluarkan bunyi suara AI alami.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🧮</div>
+        <h3>Generator Soal Berhitung</h3>
+        <p>Latihan penjumlahan, pengurangan, perkalian, dan pembagian tak terbatas. Dilengkapi pilihan lembar siswa atau kunci jawaban ortu/guru.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🏆</div>
+        <h3>Quiz & Sertifikat Prestasi</h3>
+        <p>Uji pemahaman anak dengan quiz interaktif berhadiah bintang dan cetak Sertifikat Prestasi resmi berwujud PDF dengan nama anak otomatis.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="container">
+    <div class="cta-banner">
+      <h2>🚀 Berikan Hadiah Belajar Terbaik untuk Buah Hati Anda</h2>
+      <p>Dapatkan akses instan ke seluruh fitur premium, bebas download lembar kerja sepuasnya kapan saja hanya dengan investasi sekali bayar.</p>
+      <div class="buttons-row">
+        <a href="http://lynk.id/riadi401/gg9eozje965o/checkout" target="_blank" rel="noopener" class="btn-buy" style="background:#ffffff; color:#1e3a8a; box-shadow:0 8px 24px rgba(0,0,0,0.2);">
+          🛒 Beli Sekarang via Lynk.id (Rp28.000)
+        </a>
+        <a href="https://winme.id/jayaraya1/belajar-for-kids-pro" target="_blank" rel="noopener" class="btn-buy winme" style="background:#ffffff; color:#7c3aed; box-shadow:0 8px 24px rgba(0,0,0,0.2);">
+          🛍️ Beli Sekarang via Winme (Rp28.000)
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>&copy; 2026 Belajar For Kids Pro. Hak Cipta Dilindungi Undang-Undang.</p>
+  </footer>
+
+</body>
+</html>
